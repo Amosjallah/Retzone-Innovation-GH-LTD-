@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+/* Marketplace palette (Jumia-style): warm orange CTAs, neutral grays, retail-clean surfaces */
+:root {
+  --background: #f4f4f5;
+  --foreground: #18181b;
+  --muted: #71717a;
+  --card: rgba(255, 255, 255, 0.82);
+  --border: rgba(24, 24, 27, 0.1);
+  --glow: rgba(245, 132, 31, 0.32);
+  accent-color: #f5841f;
+}
+
+.dark {
+  --background: #18181b;
+  --foreground: #fafafa;
+  --muted: #a1a1aa;
+  --card: rgba(39, 39, 42, 0.72);
+  --border: rgba(255, 255, 255, 0.12);
+  --glow: rgba(245, 132, 31, 0.38);
+  accent-color: #ffb04d;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-card: var(--card);
+  --color-border: var(--border);
+  /* Logo black bar / deep base */
+  --color-matte: #18181b;
+  --color-navy-deep: #0f0f11;
+  --color-navy: #27272a;
+  /* Marketplace orange — primary CTAs & links */
+  --color-brand: #f5841f;
+  --color-brand-bright: #ffb04d;
+  --color-primary: #f5841f;
+  --color-primary-bright: #ffb04d;
+  /* Legacy token names (components use these) */
+  --color-electric: #f5841f;
+  --color-electric-bright: #ffb04d;
+  --color-silver: #d4d4d8;
+  --color-neon: #ffb04d;
+  --color-accent-navy: #334155;
+  --color-accent-lime: #16a34a;
+  --color-accent-gold: #f59e0b;
+  --color-accent-magenta: #db2777;
+  --color-ring: #f5841f;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-outfit), var(--font-dm-sans), ui-sans-serif, system-ui,
+    sans-serif;
+  --animate-pulse-glow: pulse-glow 4s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.45;
+    filter: blur(48px);
+  }
+  50% {
+    opacity: 0.88;
+    filter: blur(56px);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(0.5deg);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: rgba(245, 132, 31, 0.35);
+  color: #fff;
+}
+
+/* Hero wash — restrained orange + slate (retail trust, not rainbow) */
+.bg-arc-gradient {
+  background: linear-gradient(
+    135deg,
+    rgba(51, 65, 85, 0.12) 0%,
+    rgba(245, 132, 31, 0.14) 32%,
+    rgba(245, 158, 11, 0.1) 55%,
+    rgba(245, 132, 31, 0.1) 78%,
+    rgba(24, 24, 27, 0.04) 100%
+  );
+}
+
+.glass {
+  background: var(--card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+}
+
+.grid-fade {
+  background-image: linear-gradient(
+      to right,
+      rgba(24, 24, 27, 0.06) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgba(245, 132, 31, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.dark .grid-fade {
+  background-image: linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.06) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgba(245, 132, 31, 0.06) 1px, transparent 1px);
+}
+
+.noise::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  z-index: 50;
+}
